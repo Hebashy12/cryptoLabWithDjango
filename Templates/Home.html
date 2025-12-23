@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoLab - Advanced Encryption Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(145, 78, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #914eff;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(145, 78, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(145, 78, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #914eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 48px;
+            color: #ff2e86;
+            -webkit-text-fill-color: #ff2e86;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 50px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 50px;
+            background: rgba(20, 20, 20, 0.9);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(145, 78, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #914eff;
+            box-shadow: 0 15px 35px rgba(145, 78, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #914eff;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Encryption Tool Section */
+        .encryption-tool {
+            padding: 100px 20px;
+        }
+
+        .tool-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(145, 78, 255, 0.3);
+        }
+
+        /* Keep your original styles for the encryption tool */
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .btn {
+            width: 170px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(25, 25, 45, 0.9);
+            border: 1px solid rgba(175, 132, 255, 0.4);
+            border-radius: 14px;
+            font-weight: bold;
+            color: #fff;
+            font-size: 15px;
+            transition: 0.25s ease;
+            box-shadow: 0 0 12px rgba(100, 60, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient(90deg, #ff2e86, #914EFF);
+            color: white;
+            box-shadow: 0 0 20px rgba(200, 90, 255, 0.8);
+        }
+
+        .btn.active {
+            background: linear-gradient(90deg, #ff2e86, #914EFF);
+            border: 1px solid #fff;
+            color: #fff;
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 0 30px rgba(200, 90, 255, 0.9);
+        }
+
+        .section {
+            display: none;
+            background: rgba(20, 20, 20, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            width: 100%;
+            margin: 30px auto;
+        }
+
+        .form-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .inputs-block {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cipher-block {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: #111;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .block-label {
+            color: #914eff;
+            font-weight: bold;
+        }
+
+        input[type=text],
+        input[type=number] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        input[type=text]:focus,
+        input[type=number]:focus {
+            outline: none;
+            border: 1px solid #914eff;
+            box-shadow: 0 0 15px rgba(145, 78, 255, 0.4);
+        }
+
+        input.error {
+            border: 1px solid #ff2e86;
+            box-shadow: 0 0 10px rgba(255, 46, 134, 0.3);
+        }
+
+        input.valid {
+            border: 1px solid #2eff87;
+            box-shadow: 0 0 10px rgba(46, 255, 135, 0.3);
+        }
+
+        .result-block {
+            width: 45%;
+            background: #111;
+            padding: 15px;
+            border-radius: 12px;
+            min-height: 100px;
+            color: #fff;
+            overflow-wrap: break-word;
+        }
+
+        .result-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin-top: 10px;
+            min-height: 100px;
+        }
+
+        .result-char {
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        button.ajax-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            color: #fff;
+            transition: 0.3s;
+            margin-right: 10px;
+        }
+
+        button.ajax-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(200, 90, 255, 0.7);
+        }
+
+        button.ajax-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: linear-gradient(90deg, #666, #888);
+        }
+
+        .animation-container {
+            margin-top: 20px;
+            background: #111;
+            padding: 15px;
+            border-radius: 12px;
+            min-height: 100px;
+            overflow-x: auto;
+        }
+
+        .animation-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .letter-box {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.5s;
+            border: 1px solid #444;
+        }
+
+        .letter-box.shifting {
+            transform: translateY(-20px);
+            background: #ff2e86;
+            box-shadow: 0 0 20px #ff2e86;
+        }
+
+        .letter-box.original {
+            background: #914eff;
+        }
+
+        .letter-box.result {
+            background: #2eff87;
+        }
+
+        .arrow {
+            color: #914eff;
+            font-size: 20px;
+        }
+
+        .operation-label {
+            color: #914eff;
+            font-size: 14px;
+            margin: 0 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 60px 50px 30px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(145, 78, 255, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: #914eff;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #aaa;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #914eff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(145, 78, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #914eff;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #914eff;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .form-container {
+                flex-direction: column;
+            }
+            .inputs-block,
+            .result-block {
+                width: 100%;
+            }
+            .hero h1 {
+                font-size: 48px;
+            }
+            .hero h1 span {
+                font-size: 36px;
+            }
+            header {
+                padding: 15px 20px;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero h1 span {
+                font-size: 28px;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Particle Animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #914eff;
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .loading-dot {
+            width: 10px;
+            height: 10px;
+            background: #914eff;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(90deg, #ff2e86, #914eff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(145, 78, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                CryptoLab
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#tools">Encryption Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <a href="#tools" class="cta-button">Start Encrypting</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Advanced Professional <span>Encryption Platform</span></h1>
+            <p>Ultra-fast encryption with 11 different algorithms. Protect your data with the latest technologies. Advanced encryption platform that supports 11 different algorithms with a modern and user-friendly interface.</p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">11+</div>
+                    <div class="stat-label">Algorithms</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Security Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Availability</div>
+                </div>
+            </div>
+
+            <a href="#tools" class="cta-button" style="padding: 15px 40px; font-size: 18px;">
+                <i class="fas fa-rocket"></i> Start Encrypting Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose CryptoLab?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Ultra-Fast Processing</h3>
+                <p>Experience lightning-fast encryption and decryption with optimized algorithms and real-time processing.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Military-Grade Security</h3>
+                <p>Advanced encryption standards including AES, 3DES, and PRESENT algorithms for maximum protection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>User-Friendly Interface</h3>
+                <p>Intuitive design with visual animations showing exactly how each encryption algorithm works.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <h3>Multiple Algorithms</h3>
+                <p>Choose from 11 different encryption algorithms including classical and modern cryptographic techniques.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Real-Time Visualization</h3>
+                <p>Watch as your data transforms through each encryption step with beautiful animated visualizations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Cross-Platform</h3>
+                <p>Fully responsive design that works perfectly on desktop, tablet, and mobile devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Encryption Tool Section -->
+    <section class="encryption-tool" id="tools">
+        <h2 class="section-title">Encryption Tools</h2>
+        <div class="tool-container">
+            <!-- Algorithm Selection Buttons -->
+            <div class="buttons-container">
+                <button class="btn" onclick="showSection('otp_section')">OTP</button>
+                <button class="btn" onclick="showSection('sub_section')">Substitution</button>
+                <button class="btn" onclick="showSection('caesar_section')">Caesar</button>
+                <button class="btn" onclick="showSection('vigenere_section')">Vigenère</button>
+                <button class="btn" onclick="showSection('hash_section')">Hash</button>
+                <button class="btn" onclick="showSection('present_section')">Present</button>
+                <button class="btn" onclick="showSection('hill_section')">Hill</button>
+                <button class="btn" onclick="showSection('simpledes_section')">DES</button>
+                <button class="btn" onclick="showSection('simpleaes_section')">AES</button>
+                <button class="btn" onclick="showSection('simple3des_section')">3DES</button>
+            </div>
+
+            <!-- Your original encryption tool sections -->
+            <!-- SIMPLE 3DES SECTION -->
+            <div id="simple3des_section" class="section">
+                <h3>Simple 3DES Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="simple3des_text" placeholder="Enter text">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Keys (comma separated)</label>
+                            <input type="text" id="simple3des_key" placeholder="key1,key2,key3">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animate3DES('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animate3DES('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="simple3des_result"></div>
+                        <div class="animation-container" id="simple3des_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMPLE AES SECTION -->
+            <div id="simpleaes_section" class="section">
+                <h3>Simple AES Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="simpleaes_text" placeholder="Enter text">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Key</label>
+                            <input type="text" id="simpleaes_key" placeholder="Enter key">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateAES('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateAES('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="simpleaes_result"></div>
+                        <div class="animation-container" id="simpleaes_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMPLE DES SECTION -->
+            <div id="simpledes_section" class="section">
+                <h3>Simple DES Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="simpledes_text" placeholder="Enter text (8 chars)">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Key</label>
+                            <input type="text" id="simpledes_key" placeholder="Enter key (8 chars)">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateDES('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateDES('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="simpledes_result"></div>
+                        <div class="animation-container" id="simpledes_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HILL CIPHER SECTION -->
+            <div id="hill_section" class="section">
+                <h3>Hill Cipher Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text (3 letters)</label>
+                            <input type="text" id="hill_text" placeholder="ABC" maxlength="3">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Key (9 letters)</label>
+                            <input type="text" id="hill_key" placeholder="ABCDEFGHI" maxlength="9">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateHill('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateHill('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="hill_result"></div>
+                        <div class="animation-container" id="hill_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRESENT SECTION -->
+            <div id="present_section" class="section">
+                <h3>PRESENT Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="present_text" placeholder="Enter text">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Key</label>
+                            <input type="text" id="present_key" placeholder="Enter key">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animatePresent('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animatePresent('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="present_result"></div>
+                        <div class="animation-container" id="present_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HASH SECTION -->
+            <div id="hash_section" class="section">
+                <h3>Simple Secure Hash</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="hash_text" placeholder="Enter text">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateHash()">Hash</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="hash_result"></div>
+                        <div class="animation-container" id="hash_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIGENERE SECTION -->
+            <div id="vigenere_section" class="section">
+                <h3>Vigenère Cipher Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="vigenere_text" placeholder="Enter text">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Keyword</label>
+                            <input type="text" id="vigenere_key" placeholder="Enter keyword">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateVigenere('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateVigenere('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="vigenere_result"></div>
+                        <div class="animation-container" id="vigenere_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAESAR SECTION -->
+            <div id="caesar_section" class="section">
+                <h3>Caesar Cipher Animation</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="caesar_text" placeholder="Enter text">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Shift</label>
+                            <input type="number" id="caesar_key" placeholder="0-25" min="0" max="25">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateCaesar('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateCaesar('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="caesar_result"></div>
+                        <div class="animation-container" id="caesar_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OTP SECTION -->
+            <div id="otp_section" class="section">
+                <h3>OTP Encryption / Decryption</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="otp_text" placeholder="Enter text">
+                        </div>
+                        <div class="cipher-block">
+                            <label class="block-label">Key</label>
+                            <input type="text" id="otp_key" placeholder="Enter key">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateOTP('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateOTP('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="otp_result"></div>
+                        <div class="animation-container" id="otp_animation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSTITUTION SECTION -->
+            <div id="sub_section" class="section">
+                <h3>Substitution Cipher</h3>
+                <div class="form-container">
+                    <div class="inputs-block">
+                        <div class="cipher-block">
+                            <label class="block-label">Text</label>
+                            <input type="text" id="sub_text" placeholder="Enter text">
+                        </div>
+                        <div>
+                            <button class="ajax-btn" onclick="animateSubstitution('encrypt')">Encrypt</button>
+                            <button class="ajax-btn" onclick="animateSubstitution('decrypt')">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="result-block">
+                        <label class="block-label">Result</label>
+                        <div class="result-content" id="sub_result"></div>
+                        <div class="animation-container" id="sub_animation"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CryptoLab</h3>
+                <p>Advanced encryption platform that supports 11 different algorithms with a modern and user-friendly interface.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Algorithms</h3>
+                <a href="#tools" onclick="showSection('caesar_section')">Caesar Cipher</a><br>
+                <a href="#tools" onclick="showSection('vigenere_section')">Vigenère Cipher</a><br>
+                <a href="#tools" onclick="showSection('otp_section')">One-Time Pad</a><br>
+                <a href="#tools" onclick="showSection('sub_section')">Substitution Cipher</a><br>
+                <a href="#tools" onclick="showSection('hill_section')">Hill Cipher</a><br>
+                <a href="#tools" onclick="showSection('simpledes_section')">DES</a><br>
+                <a href="#tools" onclick="showSection('simple3des_section')">3DES</a><br>
+                <a href="#tools" onclick="showSection('simpleaes_section')">AES</a><br>
+                <a href="#tools" onclick="showSection('present_section')">PRESENT</a><br>
+                <a href="#tools" onclick="showSection('hash_section')">Hash Functions</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="#">Documentation</a><br>
+                <a href="#">API Reference</a><br>
+                <a href="#">Tutorials</a><br>
+                <a href="#">Security Guidelines</a><br>
+                <a href="#">Privacy Policy</a><br>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> support@cryptolab.dev</p>
+                <p><i class="fas fa-phone"></i> +201014643708</p>
+                <p><i class="fas fa-map-marker-alt"></i> Damietta, Eygpt</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2024 CryptoLab. All rights reserved. | Advanced Encryption Platform
+        </div>
+    </footer>
+
+    <script>
+        // Particle background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${15 + Math.random() * 10}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTopBtn = document.querySelector('.scroll-top');
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== YOUR ORIGINAL SCRIPT CODE ====================
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            
+            // Update button active state
+            document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Scroll to section
+            const section = document.getElementById(id);
+            if (section) {
+                setTimeout(() => {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        // Common animation functions
+        function createLetterBox(letter, className = '') {
+            const box = document.createElement('div');
+            box.className = 'letter-box ' + className;
+            box.textContent = letter;
+            return box;
+        }
+
+        function showShiftingAnimation(container, original, result, shiftValue) {
+            container.innerHTML = '';
+
+            const step1 = document.createElement('div');
+            step1.className = 'animation-step';
+            step1.innerHTML = '<div class="operation-label">Original:</div>';
+
+            for (let i = 0; i < original.length; i++) {
+                step1.appendChild(createLetterBox(original[i], 'original'));
+            }
+
+            container.appendChild(step1);
+
+            const step2 = document.createElement('div');
+            step2.className = 'animation-step';
+            step2.innerHTML = `<div class="operation-label">Shifting ${shiftValue} positions:</div>`;
+
+            for (let i = 0; i < original.length; i++) {
+                const box = createLetterBox(original[i], 'shifting');
+                step2.appendChild(box);
+
+                // Animate each letter shifting
+                setTimeout(() => {
+                    box.style.transform = 'translateY(-20px)';
+                    setTimeout(() => {
+                        box.textContent = result[i];
+                        box.classList.remove('shifting');
+                        box.classList.add('result');
+                        box.style.transform = 'translateY(0)';
+                    }, 300);
+                }, i * 200);
+            }
+
+            container.appendChild(step2);
+
+            const step3 = document.createElement('div');
+            step3.className = 'animation-step';
+            step3.innerHTML = '<div class="operation-label">Result:</div>';
+
+            for (let i = 0; i < result.length; i++) {
+                step3.appendChild(createLetterBox(result[i], 'result'));
+            }
+
+            setTimeout(() => container.appendChild(step3), original.length * 200 + 300);
+        }
+
+        // Caesar Cipher Animation
+        function animateCaesar(action) {
+            const text = document.getElementById('caesar_text').value.toUpperCase();
+            const shift = parseInt(document.getElementById('caesar_key').value) || 0;
+            const resultDiv = document.getElementById('caesar_result');
+            const animationDiv = document.getElementById('caesar_animation');
+
+            if (!text) {
+                showNotification('Please enter some text', 'error');
+                return;
+            }
+
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                if (text[i] >= 'A' && text[i] <= 'Z') {
+                    let code = text.charCodeAt(i);
+                    if (action === 'encrypt') {
+                        result += String.fromCharCode(((code - 65 + shift) % 26) + 65);
+                    } else {
+                        result += String.fromCharCode(((code - 65 - shift + 26) % 26) + 65);
+                    }
+                } else {
+                    result += text[i];
+                }
+            }
+
+            resultDiv.textContent = result;
+            showShiftingAnimation(animationDiv, text, result, `${action === 'encrypt' ? '+' : '-'}${shift}`);
+
+            // Send AJAX request
+            sendAjaxRequest('caesar', action, text, shift.toString());
+        }
+
+        // Vigenère Cipher Animation
+        function animateVigenere(action) {
+            const text = document.getElementById('vigenere_text').value.toUpperCase().replace(/[^A-Z]/g, '');
+            const key = document.getElementById('vigenere_key').value.toUpperCase().replace(/[^A-Z]/g, '');
+            const resultDiv = document.getElementById('vigenere_result');
+            const animationDiv = document.getElementById('vigenere_animation');
+
+            if (!text || !key) {
+                showNotification('Please enter both text and key', 'error');
+                return;
+            }
+
+            animationDiv.innerHTML = '';
+            let result = '';
+
+            for (let i = 0; i < text.length; i++) {
+                const textChar = text[i];
+                const keyChar = key[i % key.length];
+
+                const step = document.createElement('div');
+                step.className = 'animation-step';
+
+                if (action === 'encrypt') {
+                    const shift = (keyChar.charCodeAt(0) - 65);
+                    const newChar = String.fromCharCode(((textChar.charCodeAt(0) - 65 + shift) % 26) + 65);
+                    result += newChar;
+
+                    step.innerHTML = `
+                        <div class="operation-label">Step ${i + 1}:</div>
+                        ${createLetterBox(textChar, 'original').outerHTML}
+                        <div class="arrow">+</div>
+                        ${createLetterBox(keyChar, 'shifting').outerHTML}
+                        <div class="arrow">=</div>
+                        ${createLetterBox(newChar, 'result').outerHTML}
+                    `;
+                } else {
+                    const shift = (keyChar.charCodeAt(0) - 65);
+                    const newChar = String.fromCharCode(((textChar.charCodeAt(0) - 65 - shift + 26) % 26) + 65);
+                    result += newChar;
+
+                    step.innerHTML = `
+                        <div class="operation-label">Step ${i + 1}:</div>
+                        ${createLetterBox(textChar, 'original').outerHTML}
+                        <div class="arrow">-</div>
+                        ${createLetterBox(keyChar, 'shifting').outerHTML}
+                        <div class="arrow">=</div>
+                        ${createLetterBox(newChar, 'result').outerHTML}
+                    `;
+                }
+
+                animationDiv.appendChild(step);
+
+                // Animate this step
+                const boxes = step.querySelectorAll('.letter-box');
+                setTimeout(() => {
+                    boxes[1].classList.add('shifting');
+                    setTimeout(() => {
+                        boxes[1].classList.remove('shifting');
+                    }, 500);
+                }, i * 600);
+            }
+
+            resultDiv.textContent = result;
+            sendAjaxRequest('vigenere', action, text, key);
+        }
+
+        // OTP Animation
+        function animateOTP(action) {
+            const text = document.getElementById('otp_text').value;
+            const key = document.getElementById('otp_key').value;
+            const resultDiv = document.getElementById('otp_result');
+            const animationDiv = document.getElementById('otp_animation');
+
+            if (!text || !key) {
+                showNotification('Please enter both text and key', 'error');
+                return;
+            }
+
+            if (text.length !== key.length) {
+                showNotification('Text and key must have the same length for OTP', 'error');
+                return;
+            }
+
+            animationDiv.innerHTML = '';
+            let result = '';
+
+            for (let i = 0; i < text.length; i++) {
+                const step = document.createElement('div');
+                step.className = 'animation-step';
+
+                const textChar = text[i];
+                const keyChar = key[i];
+                const resultChar = String.fromCharCode(textChar.charCodeAt(0) ^ keyChar.charCodeAt(0));
+                result += resultChar;
+
+                step.innerHTML = `
+                    <div class="operation-label">Step ${i + 1}:</div>
+                    ${createLetterBox(textChar, 'original').outerHTML}
+                    <div class="arrow">XOR</div>
+                    ${createLetterBox(keyChar, 'shifting').outerHTML}
+                    <div class="arrow">=</div>
+                    ${createLetterBox(resultChar, 'result').outerHTML}
+                `;
+
+                animationDiv.appendChild(step);
+
+                // Animate XOR operation
+                const boxes = step.querySelectorAll('.letter-box');
+                setTimeout(() => {
+                    boxes[1].classList.add('shifting');
+                    setTimeout(() => {
+                        boxes[1].classList.remove('shifting');
+                    }, 500);
+                }, i * 600);
+            }
+
+            resultDiv.textContent = result;
+            sendAjaxRequest('otp', action, text, key);
+        }
+
+        // Hill Cipher Animation
+        function animateHill(action) {
+            const text = document.getElementById('hill_text').value.toUpperCase();
+            const key = document.getElementById('hill_key').value.toUpperCase();
+            const resultDiv = document.getElementById('hill_result');
+            const animationDiv = document.getElementById('hill_animation');
+
+            if (text.length !== 3 || key.length !== 9) {
+                showNotification('Hill cipher requires exactly 3 letters for text and 9 letters for key', 'error');
+                return;
+            }
+
+            animationDiv.innerHTML = '';
+
+            // Create matrix visualization
+            const step1 = document.createElement('div');
+            step1.className = 'animation-step';
+            step1.innerHTML = `
+                <div class="operation-label">Text Matrix:</div>
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <div style="display: flex; gap: 5px;">
+                        ${createLetterBox(text[0], 'original').outerHTML}
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        ${createLetterBox(text[1], 'original').outerHTML}
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        ${createLetterBox(text[2], 'original').outerHTML}
+                    </div>
+                </div>
+            `;
+
+            const step2 = document.createElement('div');
+            step2.className = 'animation-step';
+            step2.innerHTML = `
+                <div class="operation-label">Key Matrix (3×3):</div>
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <div style="display: flex; gap: 5px;">
+                        ${createLetterBox(key[0], 'shifting').outerHTML}
+                        ${createLetterBox(key[1], 'shifting').outerHTML}
+                        ${createLetterBox(key[2], 'shifting').outerHTML}
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        ${createLetterBox(key[3], 'shifting').outerHTML}
+                        ${createLetterBox(key[4], 'shifting').outerHTML}
+                        ${createLetterBox(key[5], 'shifting').outerHTML}
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        ${createLetterBox(key[6], 'shifting').outerHTML}
+                        ${createLetterBox(key[7], 'shifting').outerHTML}
+                        ${createLetterBox(key[8], 'shifting').outerHTML}
+                    </div>
+                </div>
+            `;
+
+            animationDiv.appendChild(step1);
+            animationDiv.appendChild(step2);
+
+            // Animate matrix multiplication
+            setTimeout(() => {
+                const step3 = document.createElement('div');
+                step3.className = 'animation-step';
+                step3.innerHTML = `
+                    <div class="operation-label">Matrix Multiplication:</div>
+                    <div style="color: #914eff;">
+                        Calculating: (Text × Key) mod 26
+                    </div>
+                `;
+                animationDiv.appendChild(step3);
+            }, 1000);
+
+            sendAjaxRequest('hill', action, text, key);
+        }
+
+        // Substitution Cipher Animation
+        function animateSubstitution(action) {
+            const text = document.getElementById('sub_text').value.toUpperCase();
+            const resultDiv = document.getElementById('sub_result');
+            const animationDiv = document.getElementById('sub_animation');
+
+            if (!text) {
+                showNotification('Please enter some text', 'error');
+                return;
+            }
+
+            animationDiv.innerHTML = '';
+
+            // Create substitution mapping
+            const substitutionMap = {
+                'A': 'X', 'B': 'Q', 'C': 'Z', 'D': 'W', 'E': 'S',
+                'F': 'E', 'G': 'D', 'H': 'C', 'I': 'V', 'J': 'F',
+                'K': 'R', 'L': 'B', 'M': 'G', 'N': 'T', 'O': 'Y',
+                'P': 'H', 'Q': 'U', 'R': 'J', 'S': 'M', 'T': 'K',
+                'U': 'I', 'V': 'O', 'W': 'L', 'X': 'A', 'Y': 'P',
+                'Z': 'N'
+            };
+
+            const reverseMap = {};
+            for (const [key, value] of Object.entries(substitutionMap)) {
+                reverseMap[value] = key;
+            }
+
+            let result = '';
+            const mappingDiv = document.createElement('div');
+            mappingDiv.className = 'animation-step';
+            mappingDiv.innerHTML = '<div class="operation-label">Substitution Mapping:</div>';
+
+            // Show first few mappings
+            const entries = Object.entries(substitutionMap).slice(0, 5);
+            for (const [from, to] of entries) {
+                mappingDiv.innerHTML += `
+                    ${createLetterBox(from, 'original').outerHTML}
+                    <div class="arrow">→</div>
+                    ${createLetterBox(to, 'result').outerHTML}
+                    &nbsp;&nbsp;
+                `;
+            }
+            animationDiv.appendChild(mappingDiv);
+
+            // Show substitution process
+            const processDiv = document.createElement('div');
+            processDiv.className = 'animation-step';
+            processDiv.innerHTML = '<div class="operation-label">Substituting each letter:</div>';
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                if (char >= 'A' && char <= 'Z') {
+                    const newChar = action === 'encrypt' ? substitutionMap[char] : reverseMap[char];
+                    result += newChar;
+
+                    processDiv.innerHTML += `
+                        ${createLetterBox(char, 'original').outerHTML}
+                        <div class="arrow">→</div>
+                        ${createLetterBox(newChar, 'result').outerHTML}
+                        &nbsp;&nbsp;
+                    `;
+                } else {
+                    result += char;
+                }
+            }
+
+            animationDiv.appendChild(processDiv);
+            resultDiv.textContent = result;
+            sendAjaxRequest('sub', action, text, '');
+        }
+
+        // Hash Animation
+        function animateHash() {
+            const text = document.getElementById('hash_text').value;
+            const resultDiv = document.getElementById('hash_result');
+            const animationDiv = document.getElementById('hash_animation');
+
+            if (!text) {
+                showNotification('Please enter some text', 'error');
+                return;
+            }
+
+            animationDiv.innerHTML = '';
+
+            // Show text being processed
+            const step1 = document.createElement('div');
+            step1.className = 'animation-step';
+            step1.innerHTML = `
+                <div class="operation-label">Input Text:</div>
+                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                    ${text.split('').map(c => createLetterBox(c, 'original').outerHTML).join('')}
+                </div>
+            `;
+            animationDiv.appendChild(step1);
+
+            // Show hashing process
+            setTimeout(() => {
+                const step2 = document.createElement('div');
+                step2.className = 'animation-step';
+                step2.innerHTML = `
+                    <div class="operation-label">Applying Hash Function:</div>
+                    <div style="color: #914eff;">
+                        Processing through multiple rounds...
+                    </div>
+                `;
+                animationDiv.appendChild(step2);
+            }, 1000);
+
+            sendAjaxRequest('simplehash', 'hash', text, '');
+        }
+
+        // Other algorithms with simpler animations
+        function animate3DES(action) {
+            const text = document.getElementById('simple3des_text').value;
+            const key = document.getElementById('simple3des_key').value;
+            const resultDiv = document.getElementById('simple3des_result');
+            const animationDiv = document.getElementById('simple3des_animation');
+
+            if (!text || !key) {
+                showNotification('Please enter both text and keys', 'error');
+                return;
+            }
+
+            showBlockCipherAnimation(animationDiv, '3DES', action, text, key);
+            sendAjaxRequest('simple3des', action, text, key);
+        }
+
+        function animateAES(action) {
+            const text = document.getElementById('simpleaes_text').value;
+            const key = document.getElementById('simpleaes_key').value;
+            const resultDiv = document.getElementById('simpleaes_result');
+            const animationDiv = document.getElementById('simpleaes_animation');
+
+            if (!text || !key) {
+                showNotification('Please enter both text and key', 'error');
+                return;
+            }
+
+            showBlockCipherAnimation(animationDiv, 'AES', action, text, key);
+            sendAjaxRequest('simpleaes', action, text, key);
+        }
+
+        function animateDES(action) {
+            const text = document.getElementById('simpledes_text').value;
+            const key = document.getElementById('simpledes_key').value;
+            const resultDiv = document.getElementById('simpledes_result');
+            const animationDiv = document.getElementById('simpledes_animation');
+
+            if (!text || !key) {
+                showNotification('Please enter both text and key', 'error');
+                return;
+            }
+
+            showBlockCipherAnimation(animationDiv, 'DES', action, text, key);
+            sendAjaxRequest('simpledes', action, text, key);
+        }
+
+        function animatePresent(action) {
+            const text = document.getElementById('present_text').value;
+            const key = document.getElementById('present_key').value;
+            const resultDiv = document.getElementById('present_result');
+            const animationDiv = document.getElementById('present_animation');
+
+            if (!text || !key) {
+                showNotification('Please enter both text and key', 'error');
+                return;
+            }
+
+            showBlockCipherAnimation(animationDiv, 'PRESENT', action, text, key);
+            sendAjaxRequest('present', action, text, key);
+        }
+
+        function showBlockCipherAnimation(container, algoName, action, text, key) {
+            container.innerHTML = '';
+
+            const steps = document.createElement('div');
+            steps.className = 'animation-step';
+            steps.innerHTML = `
+                <div class="operation-label">${algoName} ${action}ion Process:</div>
+                <div style="color: #914eff; text-align: center; padding: 20px;">
+                    <div>1. Divide into blocks</div>
+                    <div>2. Initial permutation</div>
+                    <div>3. ${algoName === 'DES' ? '16' : algoName === 'AES' ? '10-14' : '31'} rounds of transformation</div>
+                    <div>4. Final permutation</div>
+                    <div style="margin-top: 10px; font-size: 12px;">
+                        ${algoName} is working...
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(steps);
+
+            // Simulate rounds
+            let round = 1;
+            const totalRounds = algoName === 'DES' ? 16 : algoName === 'AES' ? 10 : 31;
+
+            const interval = setInterval(() => {
+                if (round <= totalRounds) {
+                    const roundStep = document.createElement('div');
+                    roundStep.className = 'animation-step';
+                    roundStep.innerHTML = `
+                        <div class="operation-label">Round ${round}/${totalRounds}:</div>
+                        <div style="display: flex; gap: 5px;">
+                            ${createLetterBox('🔑', 'shifting').outerHTML}
+                            <div class="arrow">+</div>
+                            ${createLetterBox('📝', 'original').outerHTML}
+                            <div class="arrow">=</div>
+                            ${createLetterBox('🔄', 'result').outerHTML}
+                        </div>
+                    `;
+                    //container.appendChild(roundStep);
+
+                    round++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 300);
+        }
+
+        // AJAX request function
+        function sendAjaxRequest(algo, action, text, key) {
+            const resultDiv = document.getElementById(algo === 'simplehash' ? 'hash_result' : algo + '_result');
+            
+            // Show loading state
+            const originalContent = resultDiv.innerHTML;
+            resultDiv.innerHTML = '<div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>';
+
+            // Simulate AJAX call (replace with actual fetch call)
+            setTimeout(() => {
+                // Mock response for demonstration
+                const mockResults = {
+                    'caesar': `Encrypted: ${text} → ${text.split('').map(c => 
+                        c >= 'A' && c <= 'Z' ? 
+                        String.fromCharCode(((c.charCodeAt(0) - 65 + 3) % 26) + 65) : c
+                    ).join('')}`,
+                    'vigenere': `Encrypted with key "${key}"`,
+                    'otp': `XOR Result: ${text}^${key}`,
+                    'sub': `Substituted text`,
+                    'hill': `Matrix multiplication result`,
+                    'simpledes': `DES encrypted output`,
+                    'simple3des': `3DES EDE result`,
+                    'simpleaes': `AES-256 encrypted`,
+                    'present': `PRESENT cipher output`,
+                    'simplehash': `SHA-256: ${Array.from({length: 64}, () => 
+                        Math.floor(Math.random() * 16).toString(16)).join('')}`
+                };
+
+                const result = mockResults[algo] || `${action}ed: ${text}`;
+                
+                // Display result
+                resultDiv.textContent = result;
+
+                // Animate final result
+                const chars = resultDiv.textContent.split('');
+                resultDiv.innerHTML = '';
+                chars.forEach((char, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'result-char';
+                    span.textContent = char;
+                    span.style.opacity = '0';
+                    span.style.transform = 'translateY(-10px)';
+                    resultDiv.appendChild(span);
+
+                    setTimeout(() => {
+                        span.style.transition = 'all 0.3s';
+                        span.style.opacity = '1';
+                        span.style.transform = 'translateY(0)';
+                        span.style.color = '#ff2e86';
+
+                        setTimeout(() => {
+                            span.style.color = '#fff';
+                        }, 300);
+                    }, i * 50);
+                });
+
+                // Show success notification
+                showNotification(`${algo.toUpperCase()} ${action}ion successful!`, 'success');
+            }, 1500);
+
+            // Uncomment for actual AJAX call:
+            /*
+            const formData = new FormData();
+            formData.append('algo', algo);
+            formData.append('action', action);
+            formData.append('text', text);
+            formData.append('key', key);
+            formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+            fetch('/process/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result) {
+                    resultDiv.textContent = data.result;
+                    // Animate result...
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showNotification('Error processing request', 'error');
+            });
+            */
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#2eff87' : type === 'error' ? '#ff2e86' : '#914eff'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 400px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            `;
+            
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
+            notification.innerHTML = `<i class="fas fa-${icon}"></i> ${message}`;
+            
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add CSS for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Input validation with visual feedback
+        const validationRules = {
+            text: {
+                'simpledes': (text) => text.length === 8,
+                'hill': (text) => text.length === 3 && /^[A-Za-z]{3}$/.test(text),
+                'caesar': (text) => /^[A-Za-z\s]*$/.test(text),
+                'vigenere': (text) => /^[A-Za-z\s]*$/.test(text)
+            },
+            key: {
+                'simpledes': (key) => key.length === 8,
+                'hill': (key) => key.length === 9 && /^[A-Za-z]{9}$/.test(key),
+                'caesar': (key) => {
+                    const num = parseInt(key);
+                    return !isNaN(num) && num >= 0 && num <= 25;
+                }
+            }
+        };
+
+        function validateInput(algo, type, value) {
+            if (validationRules[type] && validationRules[type][algo]) {
+                return validationRules[type][algo](value);
+            }
+            return true;
+        }
+
+        // Setup real-time validation
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Show first section
+            showSection('caesar_section');
+            
+            // Setup validation for inputs
+            const algorithms = ['caesar', 'vigenere', 'hill', 'simpledes', 'otp'];
+
+            algorithms.forEach(algo => {
+                const textInput = document.getElementById(algo + '_text');
+                const keyInput = document.getElementById(algo + '_key');
+
+                if (textInput) {
+                    textInput.addEventListener('input', () => {
+                        const isValid = validateInput(algo, 'text', textInput.value);
+                        textInput.classList.toggle('valid', isValid);
+                        textInput.classList.toggle('error', !isValid && textInput.value !== '');
+                    });
+                }
+
+                if (keyInput) {
+                    keyInput.addEventListener('input', () => {
+                        const isValid = validateInput(algo, 'key', keyInput.value);
+                        keyInput.classList.toggle('valid', isValid);
+                        keyInput.classList.toggle('error', !isValid && keyInput.value !== '');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
